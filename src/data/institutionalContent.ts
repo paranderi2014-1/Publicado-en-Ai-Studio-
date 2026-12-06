@@ -1,10 +1,17 @@
+import palacioJusticiaImg from '../assets/images/palacio_justicia_paraguay_1796503322813.jpg';
+import bibliotecaJuridicaImg from '../assets/images/biblioteca_juridica_paraguay_1796503323769.jpg';
+import tribunalSalaImg from '../assets/images/tribunal_sala_audiencia_1796503322968.jpg';
+import arquitecturaTechImg from '../assets/images/arquitectura_legaltech_1796503323550.jpg';
+import congresoNacionalImg from '../assets/images/edificio_congreso_paraguay_1796503324019.jpg';
+import despachoTecnologiaImg from '../assets/images/despacho_juridico_tecnologia_1796503324613.jpg';
+
 export const ARCHITECTURAL_MEDIA = {
-  palacioJusticia: '/src/assets/images/palacio_justicia_paraguay_1796503322813.jpg',
-  bibliotecaJuridica: '/src/assets/images/biblioteca_juridica_paraguay_1796503323769.jpg',
-  tribunalSala: '/src/assets/images/tribunal_sala_audiencia_1796503322968.jpg',
-  arquitecturaTech: '/src/assets/images/arquitectura_legaltech_1796503323550.jpg',
-  congresoNacional: '/src/assets/images/edificio_congreso_paraguay_1796503324019.jpg',
-  despachoTecnologia: '/src/assets/images/despacho_juridico_tecnologia_1796503324613.jpg',
+  palacioJusticia: palacioJusticiaImg,
+  bibliotecaJuridica: bibliotecaJuridicaImg,
+  tribunalSala: tribunalSalaImg,
+  arquitecturaTech: arquitecturaTechImg,
+  congresoNacional: congresoNacionalImg,
+  despachoTecnologia: despachoTecnologiaImg,
 } as const;
 
 export const HERO_PILLARS = [

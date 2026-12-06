@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, Moon, Sun, X, ArrowUpRight } from 'lucide-react';
 import { AppEntryIntent } from '../../config/integration';
+import { PlatformAction } from './PlatformAction';
 
 interface NavbarProps {
   theme: 'light' | 'dark';
@@ -77,14 +78,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          <button
-            type="button"
-            onClick={() => onPlatformAction('lexia_ai')}
+          <PlatformAction
+            intent="lexia_ai"
+            onFallbackAction={onPlatformAction}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-[#0A1F3D] dark:bg-white text-white dark:text-[#111318] text-xs font-semibold tracking-wide hover:bg-[#13325f] dark:hover:bg-[#E4E7EC] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1F3D]"
           >
             <span>Ingresar a LEXIA AI</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          </PlatformAction>
 
           <button
             type="button"
@@ -112,26 +113,28 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           ))}
           <div className="pt-2 border-t border-[#E4E7EC] dark:border-[#292D33] flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => {
+            <PlatformAction
+              intent="lexia_ai"
+              onNavigate={() => setMobileOpen(false)}
+              onFallbackAction={(intent) => {
                 setMobileOpen(false);
-                onPlatformAction('lexia_ai');
+                onPlatformAction(intent);
               }}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#0A1F3D] dark:bg-white text-white dark:text-[#111318] text-sm font-semibold text-center cursor-pointer"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#0A1F3D] dark:bg-white text-white dark:text-[#111318] text-sm font-semibold text-center cursor-pointer flex items-center justify-center"
             >
               Ingresar a LEXIA AI
-            </button>
-            <button
-              type="button"
-              onClick={() => {
+            </PlatformAction>
+            <PlatformAction
+              intent="account"
+              onNavigate={() => setMobileOpen(false)}
+              onFallbackAction={(intent) => {
                 setMobileOpen(false);
-                onPlatformAction('account');
+                onPlatformAction(intent);
               }}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E4E7EC] dark:border-[#292D33] text-[#111318] dark:text-white text-sm font-medium text-center cursor-pointer"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E4E7EC] dark:border-[#292D33] text-[#111318] dark:text-white text-sm font-medium text-center cursor-pointer flex items-center justify-center"
             >
               Acceder a mi cuenta
-            </button>
+            </PlatformAction>
           </div>
         </div>
       )}

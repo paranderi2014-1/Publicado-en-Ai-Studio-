@@ -3,6 +3,7 @@ import { ArrowRight, Compass, Cpu, Scale } from 'lucide-react';
 import { ARCHITECTURAL_MEDIA, HERO_PILLARS } from '../../data/institutionalContent';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { AppEntryIntent } from '../../config/integration';
+import { PlatformAction } from './PlatformAction';
 
 interface HeroSectionProps {
   onPlatformAction: (intent: AppEntryIntent) => void;
@@ -66,13 +67,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onPlatformAction }) =>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                onClick={() => onPlatformAction('lexia_ai')}
+              <PlatformAction
+                intent="lexia_ai"
+                onFallbackAction={onPlatformAction}
                 className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-lg border border-[#C0C5CC]/60 bg-[#0A1F3D]/70 text-white text-sm font-semibold hover:bg-[#0A1F3D] hover:border-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Acceder a LEXIA AI</span>
-              </button>
+              </PlatformAction>
 
               <a
                 href="#arquitectura"

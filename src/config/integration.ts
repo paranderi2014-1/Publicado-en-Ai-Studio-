@@ -1,11 +1,9 @@
 /**
- * Configuración central de integración futura con la aplicación LEXIAPARAGUAY.
+ * Configuración central de integración con la aplicación LEXIAPARAGUAY.
  *
- * IMPORTANTE:
- * - No inventar direcciones ni credenciales.
- * - Definir estos valores mediante variables de entorno (VITE_APP_URL, VITE_API_BASE_URL,
- *   VITE_AUTH_REDIRECT_URL) o actualizarlos centralizadamente al autorizar la integración.
- * - No crea una segunda base de datos ni un sistema de autenticación paralelo.
+ * Conectado a la aplicación publicada mediante configuración central.
+ * Puede sobrescribirse mediante variables de entorno:
+ * VITE_APP_URL, VITE_API_BASE_URL, VITE_AUTH_REDIRECT_URL.
  */
 
 export interface IntegrationConfig {
@@ -16,10 +14,22 @@ export interface IntegrationConfig {
   SUPABASE_COMPATIBLE: boolean;
 }
 
+const CANONICAL_APP_URL = 'https://www.lexiapy.com';
+export const BASE44_ORIGIN_URL = 'https://asistente-juridico-paraguayo-lexiapy.base44.app';
+
+function normalizeExternalUrl(raw?: string): string {
+  const trimmed = raw?.trim() || '';
+  if (!trimmed) return '';
+  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  return withProtocol.replace(/\/+$/, '');
+}
+
 export const INTEGRATION_CONFIG: IntegrationConfig = {
-  APP_URL: (import.meta.env.VITE_APP_URL as string | undefined)?.trim() || '',
-  API_BASE_URL: (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() || '',
-  AUTH_REDIRECT_URL: (import.meta.env.VITE_AUTH_REDIRECT_URL as string | undefined)?.trim() || '',
+  APP_URL: normalizeExternalUrl(import.meta.env.VITE_APP_URL as string | undefined) || CANONICAL_APP_URL,
+  API_BASE_URL: normalizeExternalUrl(import.meta.env.VITE_API_BASE_URL as string | undefined),
+  AUTH_REDIRECT_URL:
+    normalizeExternalUrl(import.meta.env.VITE_AUTH_REDIRECT_URL as string | undefined) ||
+    CANONICAL_APP_URL,
   ENABLE_LOCAL_EXISTING_APP_LINK: true,
   SUPABASE_COMPATIBLE: true,
 };
@@ -35,23 +45,19 @@ export function resolveIntegrationTargetUrl(
   config: IntegrationConfig = INTEGRATION_CONFIG
 ): string | null {
   if (intent === 'account' && config.AUTH_REDIRECT_URL) {
-    return config.AUTH_REDIRECT_URL;
+    return normalizeExternalUrl(config.AUTH_REDIRECT_URL);
   }
   if (config.APP_URL) {
-    const base = config.APP_URL.replace(/\/+$/, '');
-    if (intent === 'lexia_ai') return `${base}/?module=lexia-ai`;
-    if (intent === 'trial') return `${base}/?mode=access`;
-    return base;
+    return normalizeExternalUrl(config.APP_URL);
   }
   if (config.AUTH_REDIRECT_URL) {
-    return config.AUTH_REDIRECT_URL;
+    return normalizeExternalUrl(config.AUTH_REDIRECT_URL);
   }
   return null;
 }
 
 /**
  * Contrato preparado para comunicación futura mediante API con el backend existente.
- * No ejecuta llamadas no autorizadas mientras API_BASE_URL permanezca sin configurar.
  */
 export async function pingPlatformBridge(
   config: IntegrationConfig = INTEGRATION_CONFIG

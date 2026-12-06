@@ -60,7 +60,7 @@ export default function App() {
   const handlePlatformAction = (intent: AppEntryIntent) => {
     const configuredUrl = resolveIntegrationTargetUrl(intent);
     if (configuredUrl) {
-      window.open(configuredUrl, '_blank', 'noopener,noreferrer');
+      window.location.assign(configuredUrl);
       return;
     }
     setBridgeIntent(intent);

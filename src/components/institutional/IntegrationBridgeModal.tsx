@@ -64,22 +64,22 @@ export const IntegrationBridgeModal: React.FC<IntegrationBridgeModalProps> = ({
             acceso redirigirá directamente a la aplicación publicada.
           </p>
 
-          <div className="p-4 rounded-lg bg-[#F6F7F9] dark:bg-[#181B22] border border-[#E4E7EC] dark:border-[#292D33] space-y-2 text-xs font-mono-tech">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[#667085] dark:text-[#949CA6]">APP_URL</span>
-              <span className="text-[#111318] dark:text-white truncate max-w-[230px]">
+          <div className="p-4 rounded-lg bg-[#F6F7F9] dark:bg-[#181B22] border border-[#E4E7EC] dark:border-[#292D33] space-y-2.5 text-xs font-mono-tech">
+            <div className="flex items-start justify-between gap-3">
+              <span className="text-[#667085] dark:text-[#949CA6] shrink-0">APP_URL</span>
+              <span className="text-[#111318] dark:text-white break-all text-right">
                 {INTEGRATION_CONFIG.APP_URL || 'Pendiente de configuración'}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[#667085] dark:text-[#949CA6]">API_BASE_URL</span>
-              <span className="text-[#111318] dark:text-white truncate max-w-[230px]">
+            <div className="flex items-start justify-between gap-3">
+              <span className="text-[#667085] dark:text-[#949CA6] shrink-0">API_BASE_URL</span>
+              <span className="text-[#111318] dark:text-white break-all text-right">
                 {INTEGRATION_CONFIG.API_BASE_URL || 'Pendiente de configuración'}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[#667085] dark:text-[#949CA6]">AUTH_REDIRECT_URL</span>
-              <span className="text-[#111318] dark:text-white truncate max-w-[230px]">
+            <div className="flex items-start justify-between gap-3">
+              <span className="text-[#667085] dark:text-[#949CA6] shrink-0">AUTH_REDIRECT_URL</span>
+              <span className="text-[#111318] dark:text-white break-all text-right">
                 {INTEGRATION_CONFIG.AUTH_REDIRECT_URL || 'Pendiente de configuración'}
               </span>
             </div>

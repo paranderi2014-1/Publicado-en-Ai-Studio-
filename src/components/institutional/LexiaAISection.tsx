@@ -6,6 +6,7 @@ import {
   RAG_STEPS,
 } from '../../data/institutionalContent';
 import { AppEntryIntent } from '../../config/integration';
+import { PlatformAction } from './PlatformAction';
 
 interface LexiaAISectionProps {
   onPlatformAction: (intent: AppEntryIntent) => void;
@@ -57,21 +58,21 @@ export const LexiaAISection: React.FC<LexiaAISectionProps> = ({ onPlatformAction
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onPlatformAction('lexia_ai')}
+              <PlatformAction
+                intent="lexia_ai"
+                onFallbackAction={onPlatformAction}
                 className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-white text-[#0A1F3D] text-sm font-semibold hover:bg-[#E4E7EC] transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
                 <span>Ingresar a LEXIA AI</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onPlatformAction('trial')}
+              </PlatformAction>
+              <PlatformAction
+                intent="trial"
+                onFallbackAction={onPlatformAction}
                 className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-lg border border-[#C0C5CC]/50 text-white text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <span>Probar la plataforma</span>
-              </button>
+              </PlatformAction>
             </div>
           </div>
 
